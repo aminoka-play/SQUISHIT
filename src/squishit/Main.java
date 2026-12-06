@@ -1,4 +1,3 @@
-
 package squishit;
 
 import java.io.IOException;

@@ -8,7 +8,7 @@
 ## Links
 
 - **GitHub Repository:** https://github.com/aminoka-play/SQUISHIT
-- **Presentation:** https://canva.link/a4vl5xipi65x0j9
+- **Presentation:** https://canva.link/0y3lqmbnbblmvj5
 - **Video Demonstration:** ADD_VIDEO_LINK_HERE
 
 ---

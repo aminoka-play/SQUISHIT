@@ -1,0 +1,12 @@
+========== SQUISHIT REPORT ==========
+
+Input file: samples/story.txt
+Output file: samples/story.sq
+
+Original size: 111 bytes
+Compressed size: 200 bytes
+Space saved: -80.18%
+
+Status: Compression successful, but file size increased
+=====================================
+Warning: Compression increased the file size.

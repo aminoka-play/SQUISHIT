@@ -2,16 +2,37 @@
 
 **Author:** Amina Anarbaeva  
 **Group:** SCA-25B  
-**Project:** String Processing Project  
+**Project:** Java String Processing, Topic 5: Lossless Text Compressor & Decompressor  
 **Language:** Java
+
+## Links
+
+- **GitHub Repository:** https://github.com/aminoka-play/SQUISHIT
+- **Presentation:** https://canva.link/a4vl5xipi65x0j9
+- **Video Demonstration:** ADD_VIDEO_LINK_HERE
+
+---
 
 ## 1. Project Overview
 
-SQUISHIT is a simple text compression and decompression program developed in Java.
+SQUISHIT is a text compression and decompression program developed in Java.
 
-The main goal of this project is to reduce text size by identifying repeated characters and encoding them in a shorter format. The program can also decompress the encoded text and restore the original content without losing information.
+The main goal of the project is to reduce text size by finding repeated characters and encoding them in a shorter format. The program can also decompress the encoded text and restore the original content without losing any information.
 
-This project demonstrates how string processing, loops, conditions, methods, and file handling can be used to solve a practical programming problem.
+The project demonstrates how string processing, loops, conditions, methods, and file handling can be used to solve a practical programming problem.
+
+### Design
+
+The program is a console application with a menu. It is divided into four classes, each with one responsibility:
+
+| Class | Responsibility |
+|---|---|
+| `Main` | Menu, user input and output, compression report |
+| `Compressor` | Compression, decompression, validation of compressed text, savings calculation |
+| `FileManager` | Reading and writing text files (UTF-8) |
+| `TestRunner` | Running the test cases and comparing results |
+
+The code is split into 21 small functions, so each step (counting a run, escaping a character, reading a count, building a report) is a separate method.
 
 ## 2. Key Features
 
@@ -20,19 +41,17 @@ This project demonstrates how string processing, loops, conditions, methods, and
 - **File Compression:** Reads a text file and saves its compressed version.
 - **File Decompression:** Restores compressed files into their original text.
 - **Digit and Escape Handling:** Handles digits and backslashes so they are not confused with character counts.
-- **Multi-digit Counts:** Supports sequences with counts such as `12A`.
+- **Multi-digit Counts:** Supports counts such as `12A` or `100A`.
 - **Compression Report:** Displays original size, compressed size, and percentage of space saved.
-- **Error Detection:** Detects invalid or corrupted compressed text and displays an error message.
-- **Testing System:** Runs multiple test cases to check compression and decompression.
+- **Error Detection:** Detects invalid or corrupted compressed text and shows an error message instead of crashing.
+- **Testing System:** Runs test cases from input and output files.
 - **Statistics:** Displays the number of compression and decompression operations.
 
-## 3. How the Compression Algorithm Works
+## 3. Algorithms and Data Structures
 
-SQUISHIT uses **Run-Length Encoding (RLE)**.
+### Run-Length Encoding (RLE)
 
-RLE is a compression algorithm that replaces consecutive repeated characters with a count followed by the character.
-
-For example:
+SQUISHIT uses **Run-Length Encoding**. It replaces consecutive repeated characters with a count followed by the character.
 
 **Original text:**
 ```text
@@ -44,39 +63,34 @@ AAAAABBBCC
 5A3B2C
 ```
 
-This means:
 - `5A` = five A characters
 - `3B` = three B characters
 - `2C` = two C characters
 
 ### Digit and Escape Handling
 
-Digits and backslashes need special handling because digits are also used to represent character counts.
-
-The program uses a backslash (`\`) as an escape character.
-
-For example:
+Digits are also used for counts, so digits and backslashes that belong to the text are written with a backslash (`\`) in front of them.
 
 ```text
-Original: Room 1000
+Original:   Room 1000
 Compressed: 1R2o1m1 1\13\0
 ```
 
-This allows the decompressor to distinguish original digits from compression counts.
-
-The algorithm also supports multi-digit counts, for example:
-
-```text
-12W
-```
-
-This represents twelve consecutive W characters.
+This allows the decompressor to tell original digits from compression counts. Counts can have several digits, for example `12W` means twelve `W` characters.
 
 ### Decompression
 
-The decompression method reads the count, identifies the character, and repeats that character the required number of times.
+The decompression method reads the count, finds the character (handling the escape sequence if there is one), and repeats that character the required number of times. The restored text must be exactly the same as the original.
 
-The restored text must be exactly the same as the original text.
+### Data structures and concepts
+
+- **String / StringBuilder:** used to read the text and build compressed and restored strings efficiently.
+- **While loops:** process characters and count repeated sequences.
+- **For loops:** repeat characters during decompression.
+- **Conditional statements:** check digits, escape characters, and invalid input.
+- **Arrays of files:** the test runner goes through all test files.
+- **Methods:** the program is divided into small reusable parts.
+- **File handling:** reading and writing text files with UTF-8.
 
 ## 4. Project Structure
 
@@ -91,8 +105,8 @@ SquishIt/
 │       └── TestRunner.java
 │
 ├── tests/
-│   ├── input/
-│   └── output/
+│   ├── input/        (10 input files)
+│   └── output/       (10 expected output files)
 │
 ├── samples/
 │   ├── story.txt
@@ -111,103 +125,80 @@ SquishIt/
 └── README.md
 ```
 
-## 5. Classes and Their Responsibilities
+## 5. Screenshots
 
-### Main.java
-Contains the main menu and controls the program. It allows users to choose different operations, enter text, compress and decompress files, view reports, and run tests.
+### Main menu
+![Main menu](screenshots/menu.png)
 
-### Compressor.java
-Contains the main compression and decompression algorithms. It also calculates compression savings, checks text equality, and counts repeated characters.
+### Text compression
+![Text compression](screenshots/compression.png)
 
-### FileManager.java
-Handles reading from and writing to files. It uses UTF-8 encoding to preserve text correctly.
+### Text decompression
+![Text decompression](screenshots/decompression.png)
 
-### TestRunner.java
-Runs test cases by comparing actual compression results with expected output files. It also checks whether decompression restores the original text.
+### File compression
+![File compression](screenshots/file_compression.png)
 
-## 6. Algorithms and Data Structures
+### Test results
+![Test results](screenshots/tests.png)
 
-The project uses the following programming concepts:
+### Error handling (corrupted compressed text)
+![Error handling](screenshots/error_handling.png)
 
-- **Run-Length Encoding (RLE):** Used to compress consecutive repeated characters.
-- **StringBuilder:** Used to build compressed and restored strings efficiently.
-- **While loops:** Used to process characters and count repeated sequences.
-- **For loops:** Used to restore repeated characters during decompression.
-- **Conditional statements:** Used to check digits, escape characters, and invalid input.
-- **Methods:** Used to divide the program into smaller and reusable parts.
-- **File handling:** Used to read and write text files.
+## 6. Testing
 
-## 7. Testing
+The project includes 10 test cases. Every test has a separate input file in `tests/input` and an expected output file with the same name in `tests/output`. The test runner compresses the input, compares the result with the expected output, and checks that decompression restores the original text.
 
-The project includes separate input and expected output files in the `tests` directory.
-
-The test runner checks:
-- Whether compression produces the expected result.
-- Whether decompression restores the original text.
-- Whether the program handles different text inputs correctly.
-
-The test cases cover repeated characters, ordinary text, digits, special characters, and other input situations.
-
-**Test result:** 10/10 tests passed.
-
-## 8. Error Handling
-
-The program checks compressed text for invalid formats.
-
-Examples of invalid input include:
-- `ABC` - missing character count.
-- `5A3` - incomplete compressed data.
-- `0A` - invalid character count.
-
-Instead of stopping unexpectedly, the program displays an understandable error message.
-
-## 9. Compression Efficiency
-
-The program compares the original text size with the compressed text size.
-
-It calculates the percentage of space saved.
-
-If the compressed text is larger than the original text, the program displays a warning.
-
-This is important because RLE is most effective when the text contains consecutive repeated characters. Text without repeated sequences may become larger after compression.
-
-## 10. Screenshots
-
-Screenshots demonstrating the program's functionality are available in the `screenshots` folder.
-
-| Screenshot | Description |
+| Test | What it covers |
 |---|---|
-| menu.png | Main program menu |
-| compression.png | Text compression example |
-| decompression.png | Text decompression example |
-| file_compression.png | File compression example |
-| tests.png | Test results |
-| error_handling.png | Invalid input handling |
+| c01_empty | empty file |
+| c02_single_char | one character |
+| c03_basic_runs | normal repeated characters |
+| c04_no_repeats_expands | no repeats (compressed text is larger) |
+| c05_digits_escaped | digits are escaped |
+| c06_backslash_escaped | backslashes are escaped |
+| c07_two_digit_counts | counts with two digits |
+| c08_symbols_and_spaces | symbols and spaces |
+| c09_cyrillic | Cyrillic text |
+| c10_hundred_run | a run of 100 characters (three-digit count) |
 
-## 11. Challenges and What I Learned
+**Test result:** 10 / 10 tests passed (see the Test results screenshot above).
 
-While developing this project, I learned how to process strings character by character, identify repeated sequences, and build a compression algorithm.
+## 7. Error Handling
 
-One of the main challenges was handling digits and backslashes because they could be confused with character counts. I solved this by introducing an escape character.
+The program checks the compressed text and shows a clear message instead of crashing.
 
-I also practiced working with files, organizing Java classes, handling exceptions, and testing program functionality.
+| Compressed text | Problem | Message |
+|---|---|---|
+| `ABC` | letter without a count | Missing character count |
+| `5A3` | incomplete data at the end | Incomplete compressed text |
+| `0A` | zero count | Invalid character count |
+| `1\A` | wrong escape | Invalid escape sequence |
+| `3\` | backslash at the end | Incomplete escape sequence |
 
-This project helped me improve my understanding of Java methods, loops, conditions, strings, and file handling.
+## 8. Compression Efficiency
 
-## 12. Limitations and Future Improvements
+The program compares the original size with the compressed size and calculates the percentage of space saved. The report is shown in the console and saved to `stats_output.txt`.
 
-Possible future improvements include:
-- Supporting additional compression algorithms.
-- Improving the compression format.
-- Adding a graphical user interface.
-- Providing more detailed compression statistics.
-- Supporting larger files and additional file formats.
+If the compressed text is larger than the original, the program displays a warning. This is important because RLE works best when the text has many consecutive repeated characters. Text without repeats (for example `abcdef` becomes `1a1b1c1d1e1f`) becomes larger.
 
-## 13. Project Links
+## 9. Challenges and What I Learned
 
-- **GitHub Repository:** https://github.com/aminoka-play/SQUISHIT
-- **Presentation:** [Add your presentation link here]
-- **Video Demonstration:** [Add your video link here]
+One of the main challenges was handling digits and backslashes, because they could be confused with character counts. I solved it with an escape character and by reading the count digit by digit in the decompressor.
+
+Another challenge was detecting invalid compressed text without the program stopping unexpectedly, so the decompressor checks every step and reports the problem.
+
+I also practiced working with files, organizing Java classes, handling exceptions, and testing the program with input and output files.
+
+## 10. Limitations and Future Improvements
+
+- RLE only helps when characters repeat in a row.
+- Possible improvements:
+  - other compression algorithms (for example Huffman coding) and a comparison between them,
+  - showing the line and column of an error in a corrupted file,
+  - more tests for decompression and corrupted files,
+  - a graphical user interface,
+  - support for larger files.
 
 ---
 

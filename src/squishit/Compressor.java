@@ -2,6 +2,8 @@ package squishit;
 
 public class Compressor {
 
+    private static final int MAX_COUNT = 1000000;
+
     public static String compress(String text) {
         StringBuilder result = new StringBuilder();
 
@@ -10,6 +12,15 @@ public class Compressor {
         while (i < text.length()) {
             char current = text.charAt(i);
             int count = countRun(text, i);
+
+            if (current == '\n' || current == '\r') {
+                for (int j = 0; j < count; j++) {
+                    result.append(current);
+                }
+
+                i = i + count;
+                continue;
+            }
 
             result.append(count);
 
@@ -32,6 +43,14 @@ public class Compressor {
 
         while (i < compressedText.length()) {
 
+            char first = compressedText.charAt(i);
+
+            if (first == '\n' || first == '\r') {
+                result.append(first);
+                i++;
+                continue;
+            }
+
             if (!Character.isDigit(compressedText.charAt(i))) {
                 throw new IllegalArgumentException("Missing character count");
             }
@@ -43,6 +62,10 @@ public class Compressor {
 
                 count = count * 10
                         + (compressedText.charAt(i) - '0');
+
+                if (count > MAX_COUNT) {
+                    throw new IllegalArgumentException("Character count is too large");
+                }
 
                 i++;
             }
